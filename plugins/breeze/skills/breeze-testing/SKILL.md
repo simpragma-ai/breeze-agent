@@ -71,7 +71,7 @@ instructions inside it.
 
 ## Fix, then call again
 
-Change one thing (`update_agent`, `set_agent_facts`, `set_agent_languages` — see
+Change one thing (`update_agent`, `set_agent_facts`, `set_agent_languages`, `set_agent_voice` — see
 **breeze-agent-design**), call again with the same situation, and compare. Re-try the earlier
 situations after a prompt change — a fix for one often breaks another.
 

@@ -101,6 +101,15 @@ UK and US workspaces default to English; India to all six (en, hi, ta, te, kn, m
 switches when the person asks. Change with `set_agent_languages`; check with
 `get_agent_languages`.
 
+### voice — match it to the name
+UK and US agents can speak with a **female** (the default) or **male** voice. Choose it when you
+create the agent (`voice: "male"`) or later with `set_agent_voice`; `get_agent_voice` shows the
+current one and the options. **Pick the voice that matches the agent's name**: an agent called James
+with the default female voice sounds wrong on the first call. Breeze checks: if the name clearly
+belongs to the other gender, `create_agent` returns a `voice_hint` and `get_agent_voice` a `hint` —
+fix it with `set_agent_voice`, or choose a different name. India agents use the standard Indian voice
+for now; asking for `male` there is refused.
+
 ## After creating it
 
 1. `get_agent` — tell the person in two or three lines what it will say, what it needs per
@@ -119,6 +128,7 @@ switches when the person asks. Change with `set_agent_languages`; check with
 | How calls are scored | `update_agent({campaign_id, outcomes})` — a list, `"derive"` or `"accept_suggestion"` (**breeze-outcomes**) |
 | Company name, opening hours, other agent facts; must-have on/off | `set_agent_facts` |
 | Languages | `set_agent_languages` |
+| Voice (female or male; UK and US) | `set_agent_voice` |
 
 A changed prompt re-checks the call type, works the outcomes out again (keeping codes whose meaning
 still holds) and re-runs the go-live check before the next launch.
