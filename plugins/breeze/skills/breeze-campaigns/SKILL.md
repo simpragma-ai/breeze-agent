@@ -111,7 +111,6 @@ get_balance()                    # balance, price per minute (billed per second)
 get_billing_summary({days?})     # runway, this month vs last, per day, per agent
 get_billing_activity({month?})   # the month's statement lines
 set_low_balance_alert({enabled?, threshold?})   # email admins below a level
-get_usage()                      # plan limits, if the workspace has a plan
 ```
 
 - A launch is refused with `INSUFFICIENT_BALANCE` below one minute of credit, and calls pause

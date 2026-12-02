@@ -110,7 +110,7 @@ with the campaign.
 | `INSUFFICIENT_BALANCE` | under one minute of credit | a person adds credit in Studio → Billing |
 | `ATTESTATION_REQUIRED` / `CONFIRMATION_REQUIRED` | the second step was incomplete | go back to the preflight with the person |
 | `INTERNATIONAL_NOT_ALLOWED` | a number outside the workspace's country | remove those numbers; Breeze calls domestically only |
-| `PLAN_LIMIT_EXCEEDED` | over the plan's limits | report the numbers; don't retry |
+| `CONCURRENCY_LIMIT_EXCEEDED` | more calls at once than the workspace allows | lower the concurrency to the limit shown by `get_balance`; don't retry unchanged |
 
 Never drop people from the list to get a launch through without asking.
 
