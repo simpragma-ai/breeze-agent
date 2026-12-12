@@ -12,7 +12,8 @@ test calls and calls to the person's verified phones go out without one.
 - **Outbound:** calls to a country go out from your number in that country (or the one set as
   the campaign's caller ID, if you own it). A run with contacts in a country where you have
   no number is **refused at launch** with `CALLER_ID_REQUIRED`, listing the missing countries.
-- **Inbound:** the same number can ring one of your agents (campaigns) when people call it back.
+- **Inbound:** the same number can ring one of your agents (campaigns) when people call it. That agent should be
+  built with `direction: "inbound"` (see `breeze-agent-design`); one agent per number.
 
 Countries: **US**, **UK** (`GB`), **India** (`IN`).
 

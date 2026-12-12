@@ -1,6 +1,6 @@
 ---
 name: breeze-agent-design
-description: Use when building or changing a Breeze agent — turning someone's description into create_agent (role, goal, flow, facts, greeting, outcomes), choosing create_agent_from_template instead, editing an agent with update_agent / set_agent_facts / set_agent_languages, or fixing an agent that sounds robotic, asks two things at once, says the wrong thing to the wrong person, promises a transfer, or hangs up in the wrong place. Not for outcome codes in depth (breeze-outcomes), test calls (breeze-testing) or campaigns (breeze-campaigns).
+description: Use when building or changing a Breeze agent — turning someone's description into create_agent (role, goal, flow, facts, greeting, outcomes), drafting one from a single sentence with draft_agent, building an agent that ANSWERS calls (inbound), choosing create_agent_from_template instead, editing an agent with update_agent / set_agent_facts / set_agent_languages, or fixing an agent that sounds robotic, asks two things at once, says the wrong thing to the wrong person, promises a transfer, or hangs up in the wrong place. Not for outcome codes in depth (breeze-outcomes), test calls (breeze-testing) or campaigns (breeze-campaigns).
 ---
 
 # Designing a Breeze agent
@@ -35,6 +35,42 @@ Every agent gets Breeze's shared call rules on every call, whatever its own text
 
 So your definition is about **this business and this call**, not safety boilerplate. If you put
 "never transfer" or "say you are an AI" in the flow, it does no harm, but it adds nothing.
+
+## Start from one sentence: draft_agent
+
+When all you have is a short brief ("answer calls for my plumbing firm and take messages", "call
+tenants a week before rent is due"), don't write the structure yourself: call
+`draft_agent({description})`. It returns a complete draft (role, goal, steps, facts with
+must-haves, greeting, outcomes) and **saves nothing**.
+
+1. If the description doesn't say whether the agent **answers calls** or **places them**, the
+   result is `{question, options}` instead of a draft. Ask the person that question, then call
+   `draft_agent` again with `direction: "inbound"` or `"outbound"`. Never guess the direction.
+2. Show the draft in plain words, let the person change it, then call `create_agent` with the
+   draft's fields and its `direction`.
+3. If you already have role, goal and steps, skip the draft and go straight to `create_agent`.
+
+It is limited to 10 drafts an hour per workspace.
+
+## Inbound agents: the ones that answer a number
+
+Pass `direction: "inbound"` to `create_agent` for an agent that **answers** calls people make to a
+Breeze number (reception, a bookings line, a support line). It gets a prompt for answering and
+taking messages, a greeting that thanks the caller ("Hello, thanks for calling …"), and it is
+never a sales call. Things that differ from an outbound agent:
+
+- **No list.** The caller isn't known before the call, so don't make the caller's name a `call`
+  fact. What you ask the caller (name, number, reason) is a `collect` fact; facts about the
+  business (hours, address, services) are `agent` facts, set with `set_agent_facts`.
+- **Write the flow as what a caller needs:** find out why they called, answer from the facts, take
+  a message when you can't, say what happens next. Never promise a booking, quote or time you
+  weren't given, and never say it can transfer the call.
+- **Recognising callers (optional).** By default an inbound agent knows only the caller's number. To
+  give it facts about the caller (their name, their account), point it at your own endpoint with
+  `set_inbound_caller_lookup` (check it with `test_inbound_caller_lookup`; see what is set with
+  `get_inbound_caller_lookup`). No answer in time means an unknown caller and the call goes ahead.
+- **It only answers once a number rings it.** Connect one in `breeze-phone-numbers`
+  (`connect_phone_number`); test it first with `test_call_me`.
 
 ## create_agent — the normal path
 
