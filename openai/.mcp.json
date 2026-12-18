@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "breeze": {
+      "type": "streamable-http",
+      "url": "https://studio.simpragma.com/mcp/chatgpt",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://studio.simpragma.com/en/oauth/authorize",
+            "tokenUrl": "https://studio.simpragma.com/api/oauth/token",
+            "registrationUrl": "https://studio.simpragma.com/api/oauth/register",
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
+    }
+  }
+}

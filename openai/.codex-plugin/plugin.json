@@ -1,0 +1,44 @@
+{
+  "name": "breeze-simpragma",
+  "version": "0.3.2",
+  "description": "Build AI voice agents that answer and make phone calls.",
+  "author": {
+    "name": "Simpragma",
+    "email": "manju@simpragma.com"
+  },
+  "homepage": "https://breeze.simpragma.com",
+  "license": "MIT",
+  "keywords": ["voice agents", "phone", "receptionist", "calls"],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Breeze AI Voice Agent",
+    "shortDescription": "Voice agents for your calls",
+    "longDescription": "Breeze turns a plain-language description into a voice agent — one that answers your business line, or one that calls your customers for appointment reminders, payment follow-ups, delivery confirmations and lead callbacks. Either way, it reports back what happened on every call.\n\nBuild an agent from a ready-made template or your own description, and preview exactly what it will say before anything goes live. For inbound, point it at your number and it answers, takes messages, and books requests. For outbound, upload a contact list and launch — every launch shows who will be called, the calling window, and the cost before anything is confirmed, and nothing dials without an explicit yes. Every call records a transcript, a disposition, and a business outcome you can read back here.\n\nBuilt-in: calling-hour and consent rules enforced per country, automatic opt-out suppression, and every call discloses it's automated. Available in English (UK/US/India voices) plus Hindi, Tamil, Telugu, Kannada and Malayalam.",
+    "developerName": "Simpragma",
+    "category": "Productivity",
+    "capabilities": [],
+    "websiteURL": "https://breeze.simpragma.com",
+    "supportURL": "https://breeze.simpragma.com/contact",
+    "privacyPolicyURL": "https://breeze.simpragma.com/privacy",
+    "termsOfServiceURL": "https://breeze.simpragma.com/terms",
+    "defaultPrompt": [
+      "Build a receptionist for a dental clinic that takes appointment requests and messages, and flags emergencies.",
+      "Create a front-desk agent for a resort that answers common guest questions from details I give it and takes booking enquiries.",
+      "Make an agent for my business that calls customers to remind them about tomorrow's appointment and asks them to confirm."
+    ],
+    "brandColor": "#3B82F6",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products, subscriptions or digital goods. Phone numbers and call credit are managed in Breeze Studio, not through this plugin."
+      },
+      "publication": {
+        "release_notes": "Initial public submission: build, test, launch and review Breeze voice agents from ChatGPT."
+      }
+    }
+  }
+}
