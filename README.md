@@ -11,6 +11,19 @@ already use — Claude, Claude Code, ChatGPT, Codex, Cursor, Copilot or Gemini C
 The connection lets an assistant act; the skills stop it from building a technically valid agent
 that sounds like a form, scores the wrong outcomes, or gets launched without the person's own yes.
 
+## What the connection can do
+
+With your explicit go-ahead (see Permissions below), the connection can: launch real phone
+campaigns that call real people, at the cost of your prepaid credit; buy a phone number, charged
+to your account; and change agent or workspace settings — who gets called, which number answers,
+how inbound calls are routed. None of this runs without your written yes first: a launch always
+stops for a summary and your confirmation, and a number is never bought without your yes to its
+price.
+
+**The people being called are told too.** Every Breeze call opens with the agent stating, before
+anything else, that the call is automated and may be recorded — not implied by "an AI is calling,"
+a specific disclosure line spoken first, on every call, for every agent.
+
 **New here? Read [docs/getting-started.md](docs/getting-started.md).**
 
 ## Install
@@ -79,8 +92,8 @@ assistant, a script, a CRM or a person in Studio:
 - **Domestic calls only**, from the business's own number.
 - **At most 7 calls to one person in 7 days** (debt collection: once a day).
 - **Opt-outs** — "don't call me again" or STOP to a text — honoured for good.
-- **AI and recording notices**, right-person checks and care for people in a difficult situation,
-  on every call.
+- **AI and recording notices** — the disclosure line described above — right-person checks and
+  care for people in a difficult situation, on every call.
 - **A go-live check** on every agent before its first campaign.
 - **Test mode** for new workspaces: only your own verified phones and test numbers.
 - **Prepaid credit**: no credit, no calls.

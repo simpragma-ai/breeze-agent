@@ -1,7 +1,7 @@
 {
   "name": "breeze",
-  "description": "Drive Breeze from your AI assistant: build AI phone agents from a description, test them on your own phone, run campaigns within the calling rules, and read back results, transcripts and spend.",
-  "version": "0.5.0",
+  "description": "Drive Breeze from your AI assistant: build AI phone agents from a description and test them on your own phone. With your explicit go-ahead it can also launch real campaigns that call real people (prepaid credit), buy a phone number charged to your account, and change agent or workspace settings. Every call opens by telling the person called it's automated and may be recorded.",
+  "version": "0.5.1",
   "author": {
     "name": "Simpragma"
   },
