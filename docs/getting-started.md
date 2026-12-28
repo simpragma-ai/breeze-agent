@@ -30,9 +30,11 @@ Anything else that supports remote MCP servers with OAuth works the same way.
 
 1. On **Sign in or create your Breeze account to connect**:
    - already have an account — sign in;
-   - new — click **Create one**, then **Continue with Google / Microsoft** with your **work**
-     account, or enter your work email and a password. (Personal addresses such as gmail.com
-     aren't accepted.) Breeze emails you a link to verify your address; click it before your first
+   - new — click **Create one**, then **Continue with Google / Microsoft** with your **business**
+     account, or enter your business email and a password. A personal Gmail works too, but only
+     through **Continue with Google**, and it gets **less free credit and limited features**
+     ([compare](https://breeze.simpragma.com/docs/billing#free-credit)). Other personal addresses,
+     such as Outlook or Yahoo, aren't accepted. Breeze emails you a link to verify your address; click it before your first
      campaign.
 2. **First person from your company?** Your workspace is created there and then, and you are its
    admin. Answer **Tell us about your business**: your business name, the country you'll call
@@ -56,7 +58,8 @@ Anything else that supports remote MCP servers with OAuth works the same way.
 
 ## 3. Try it
 
-Your workspace starts with free credit, in **test mode**: it can call only your own verified phone
+Your workspace starts with free credit while places last ($5 / £4 / ₹100 with a business email,
+$1 / £0.80 / ₹20 with a personal Gmail), in **test mode**: it can call only your own verified phone
 and test numbers. Ask your assistant, in your own words:
 
 1. *"What's my Breeze balance?"*
@@ -104,7 +107,7 @@ by country.
 
 | You see | Do this |
 |---|---|
-| "That sign-in was refused" | Use your work email. With Microsoft, your organisation must have verified your email — ask IT, or sign up with your email and a password instead. |
+| "That sign-in was refused" | Use your business email, or a personal Gmail through **Continue with Google**. With Microsoft, your organisation must have verified your email — ask IT, or sign up with your email and a password instead. |
 | "An account with this email already exists" | Sign in the way you did before (for example with your password). |
 | *Create or join a workspace* | Someone from your company is already on Breeze: ask to join, or create your own workspace. |
 | "This connection request is not valid" | Go back to your assistant and connect again. |
