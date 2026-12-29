@@ -82,6 +82,10 @@ won't place a call from the wrong series.
 
 ## Launching — always two steps, always the person's yes
 
+If `launch_run` is not among your tools (Breeze added from the ChatGPT or Claude directory), you cannot start calls.
+The person launches in Breeze Studio, which shows the same summary and asks for the same attestation.
+Otherwise:
+
 ```
 launch_run({campaign_id, run_id})
 ```
@@ -104,7 +108,7 @@ with the campaign.
 |---|---|---|
 | `REVIEW_BLOCKED` | Breeze's go-live check found something to change | show the issues; fix with `update_agent`; launch again |
 | `REVIEW_UNAVAILABLE` | the check couldn't run just now | try again in a minute |
-| `SANDBOX_RESTRICTED` | test mode: only their verified phones and test numbers | to call customers, they ask their Breeze contact to take the workspace live |
+| `SANDBOX_RESTRICTED` | test mode: only their verified phones and test numbers | to call customers, they press **Request to go live** in Studio; `get_go_live_steps` says what is left |
 | `CALLER_ID_REQUIRED` | no number of their own in that country | **breeze-phone-numbers** |
 | `EMAIL_NOT_VERIFIED` | the account's email isn't verified | click the link Breeze emailed them |
 | `INSUFFICIENT_BALANCE` | under one minute of credit | a person adds credit in Studio → Billing |

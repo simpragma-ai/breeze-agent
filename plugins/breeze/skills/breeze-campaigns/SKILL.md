@@ -27,7 +27,9 @@ get_run({campaign_id, run_id})          # check the count you expect
 launch_run(...)                          # two steps, with the person — see breeze-compliance
 ```
 
-Nothing dials until `launch_run` is confirmed by a person.
+Nothing dials until `launch_run` is confirmed by a person. If `launch_run` is not among your tools (Breeze added from the ChatGPT or Claude directory), you cannot start calls.
+Give the person the Studio link that `add_contacts` returns in `next_step`; they launch it there, and resume
+a paused campaign there too.
 
 ## create_run
 

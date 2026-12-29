@@ -114,7 +114,7 @@ by country.
 | Tools stopped working | Your access was disconnected or changed: reconnect (Claude Code: `/mcp` → breeze → *Authenticate*). |
 | "requires the dial scope" | You didn't tick **Launch calls**. Disconnect and connect again, ticking it. |
 | Launch refused: email not verified | Click the link in the email Breeze sent you. |
-| Launch refused: test mode | Only your verified phone and test numbers can be called until your workspace is live. |
+| Launch refused: test mode | Only your verified phone and test numbers can be called until your workspace is live. Ask your assistant "what's left before I can go live?", then finish in Studio: open the agent and press **Request to go live**. |
 | The campaign doesn't call | Ask your assistant why — usually it's waiting for the allowed days or hours. |
 
 Questions: your Simpragma contact.

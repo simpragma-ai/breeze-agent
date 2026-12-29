@@ -71,6 +71,9 @@ launch_run({campaign_id, run_id})          # preflight only — launches nothing
 launch_run({campaign_id, run_id, confirm: true, attestation: "<preflight.attestation.id>"})
 ```
 
+If `launch_run` is not among your tools, stop after `add_contacts` and give them the Studio link in
+`next_step`: they check the list, the hours and the cost there and press **Launch**.
+
 In test mode the list can contain only their verified phone(s) and test numbers. New agents
 call Monday–Saturday 09:00–19:00 in the workspace's time zone; if they want to try it now on a
 Sunday, pass `calling_days` for this run (the law and public holidays still apply).
@@ -88,6 +91,16 @@ Credit is added by a person in Breeze Studio → **Billing**, never by you.
 
 ## When they want to call real customers
 
-Test mode is lifted by Simpragma — tell them to ask their Breeze contact. They will also need
-their own phone number in their country (**breeze-phone-numbers**), and their email verified
-(the link Breeze emailed them) before any launch.
+This part they finish themselves in Breeze Studio. Tell them so as soon as they like the agent.
+
+```
+get_go_live_steps({campaign_id})   # what is left, and studio_url: the page where they do it
+```
+
+1. Tell them what `todo` lists, in plain words, and give them `studio_url`.
+2. An agent that **answers** calls needs no company papers. An agent that **calls people** needs the
+   registered company name and number, and two documents: the registration document, and something that
+   shows the company is theirs. They upload them **in Studio**. Never ask for documents in the chat.
+3. There they press **Request to go live**. Breeze replies by email; don't promise when.
+4. Once live: a phone number of their own (**breeze-phone-numbers**), then launch
+   (**breeze-compliance**).
