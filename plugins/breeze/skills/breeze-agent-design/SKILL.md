@@ -70,7 +70,7 @@ never a sales call. Things that differ from an outbound agent:
   `set_inbound_caller_lookup` (check it with `test_inbound_caller_lookup`; see what is set with
   `get_inbound_caller_lookup`). No answer in time means an unknown caller and the call goes ahead.
 - **It only answers once a number rings it.** Connect one in `breeze-phone-numbers`
-  (`connect_phone_number`); test it first with `test_call_me`.
+  (`connect_phone_number`); test it first by ringing it with `ring_my_agent`, or have it ring you with `test_call_me`.
 
 ## create_agent — the normal path
 
@@ -126,6 +126,10 @@ those are spoken to everyone.
 ### greeting — optional
 One short sentence with `{fact}` placeholders. A sentence whose fact is missing is dropped, so a
 blank name never produces "…am I speaking with?". Omit it for a sensible default.
+
+An agent made from a template can have its own opening line too: pass `greeting` to
+`create_agent_from_template` or `update_agent` (up to 300 characters, in the agent's main language). Breeze
+always adds that it is an AI and that the call is recorded.
 
 ### outcomes — leave them out
 Breeze works out how calls are scored from the role, goal and steps, and adds the standard

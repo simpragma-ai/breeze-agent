@@ -7,7 +7,8 @@ description: Use when a Breeze customer needs a phone number — before their fi
 
 Every Breeze customer calls customers from **their own number**, in their own country (Breeze
 calls domestically only, so one number is normally enough). In **test mode** no number is needed —
-test calls and calls to the person's verified phones go out without one.
+test calls and calls to the person's verified phones go out without one, and `ring_my_agent` lets them ring
+an agent that answers calls (see **breeze-testing**).
 
 - **Outbound:** calls to a country go out from your number in that country (or the one set as
   the campaign's caller ID, if you own it). A run with contacts in a country where you have

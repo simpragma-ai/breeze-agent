@@ -53,6 +53,7 @@ and the call type Breeze worked out (`get_agent`). They don't choose the call ty
 
 ```
 test_call_me({campaign_id, phone_id})   # made-up details fill any fact you don't give
+ring_my_agent({campaign_id, phone_id})  # an agent that answers calls: they ring it, within 10 minutes
 ```
 
 Say "your phone is about to ring". Encourage them to behave like a real customer —

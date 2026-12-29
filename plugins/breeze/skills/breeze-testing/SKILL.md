@@ -1,6 +1,6 @@
 ---
 name: breeze-testing
-description: Use before a Breeze agent calls anyone real — placing test calls with test_call_me, deciding which situations to try, reading the call back, judging whether an agent is ready, or diagnosing an agent that sounded fine in text but misbehaved on a call (empty greeting, silence on the first reply, a promised transfer, wrong facts). Covers list_my_phones / verify_my_phone / confirm_my_phone / test_call_me / get_call.
+description: Use before a Breeze agent calls anyone real — placing test calls with test_call_me, letting them ring an inbound agent with ring_my_agent, deciding which situations to try, reading the call back, judging whether an agent is ready, or diagnosing an agent that sounded fine in text but misbehaved on a call (empty greeting, silence on the first reply, a promised transfer, wrong facts). Covers list_my_phones / verify_my_phone / confirm_my_phone / test_call_me / ring_my_agent / get_call.
 ---
 
 # Testing a Breeze agent
@@ -30,6 +30,21 @@ test_call_me({campaign_id, phone_id, facts?, language?})
   will use.
 - Say "your phone is about to ring", and tell the person what to play: "Answer as a tenant who
   has already paid".
+
+### An agent that answers calls: let them ring it
+
+```
+ring_my_agent({campaign_id, phone_id})             # → number, phone, until
+```
+
+For the next 10 minutes, a call from that verified phone to `number` is answered by the agent, as a
+customer's call would be. No number of their own is needed yet.
+
+- Tell them which number to call, from which phone, and by when. Nothing rings until they dial.
+- `number` is Breeze's shared test number: never put it on a website or give it to customers. For real
+  calls the agent needs its own (**breeze-phone-numbers**).
+- One phone reaches one agent, the last one you opened. Each call counts as one of the day's 10 and is charged.
+- `AGENT_MAKES_CALLS` means the agent places calls: use `test_call_me`.
 
 ## What to try — at least these
 
