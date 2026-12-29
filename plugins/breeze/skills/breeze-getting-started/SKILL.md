@@ -102,5 +102,5 @@ get_go_live_steps({campaign_id})   # what is left, and studio_url: the page wher
    registered company name and number, and two documents: the registration document, and something that
    shows the company is theirs. They upload them **in Studio**. Never ask for documents in the chat.
 3. There they press **Request to go live**. Breeze replies by email; don't promise when.
-4. Once live: a phone number of their own (**breeze-phone-numbers**), then launch
-   (**breeze-compliance**).
+4. A phone number of their own (**breeze-phone-numbers**): before or after approval, on the agent's page in
+   Studio. It starts working once approved. An agent that calls people then launches (**breeze-compliance**).

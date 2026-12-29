@@ -45,6 +45,13 @@ connect_phone_number({phone_number, campaign_id})     # inbound, if not done at 
 5. `monthly_cost` in search results is the carrier's figure. What the workspace pays is the
    number rent in `get_balance`, taken from its credit each month; never quote another price.
 
+6. **Before Breeze has approved the workspace** a number needs `campaign_id`, is paid for with credit the
+   person added themselves (not free credit), and waits: it rings the agent once approved. An agent that
+   calls people needs its company details in Studio first (`COMPANY_FIRST`).
+7. Rent runs monthly from the day of purchase. If the credit can't cover it for 14 days the number is
+   released; `released_on_if_unpaid` in `list_phone_numbers` is that day. The person adds credit, or releases
+   a number they don't need, in Studio under **Phone numbers**.
+
 ## Country notes
 
 - **US:** any local number works. Carriers label unregistered business numbers as spam over time
