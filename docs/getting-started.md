@@ -6,6 +6,10 @@ Breeze account in the browser window that opens when you first connect; there is
 
 **The address your assistant connects to:** `https://studio.simpragma.com/mcp`
 
+(Claude and Claude Code install the plugin, which uses `https://studio.simpragma.com/mcp/claude` —
+the same server with a shorter tool list: it cannot launch or resume a run, ask Breeze to go live,
+or let anyone into the workspace. Those stay with a person in Breeze Studio.)
+
 ---
 
 ## 1. Connect your assistant

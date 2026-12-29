@@ -2,7 +2,7 @@
   "mcpServers": {
     "breeze": {
       "type": "http",
-      "url": "https://studio.simpragma.com/mcp"
+      "url": "https://studio.simpragma.com/mcp/claude"
     }
   }
 }

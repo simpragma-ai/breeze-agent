@@ -5,7 +5,7 @@ already use — Claude, Claude Code, ChatGPT, Codex, Cursor, Copilot or Gemini C
 
 | | What it is | What it gives you |
 |---|---|---|
-| **The Breeze connection** (MCP server) | `https://studio.simpragma.com/mcp`, hosted by Breeze | Tools that *do* things: build an agent, call your own phone, load a list, launch a campaign, read results and spend |
+| **The Breeze connection** (MCP server) | `https://studio.simpragma.com/mcp/claude`, hosted by Breeze | Tools that *do* things: build an agent, call your own phone, load a list, pause a campaign, read results and spend |
 | **The Breeze plugin** (skills) | `plugins/breeze/skills/` | Know-how that makes your assistant do them *well*: designing an agent, choosing outcomes, what to test, the calling rules |
 
 The connection lets an assistant act; the skills stop it from building a technically valid agent
@@ -13,16 +13,25 @@ that sounds like a form, scores the wrong outcomes, or gets launched without the
 
 ## What the connection can do
 
-With your explicit go-ahead (see Permissions below), the connection can: launch real phone
-campaigns that call real people, at the cost of your prepaid credit; buy a phone number, charged
-to your account; and change agent or workspace settings — who gets called, which number answers,
-how inbound calls are routed. None of this runs without your written yes first: a launch always
-stops for a summary and your confirmation, and a number is never bought without your yes to its
-price.
+In plain words, the connection can: **build and change** agents, campaigns, contact lists and
+workspace settings — who would be called, which number answers, how inbound calls are routed;
+**ring your own verified phone** so you can hear an agent; **pause** a campaign that is running;
+**buy a phone number**, charged to your prepaid credit, never without your yes to its price; and
+**read** everything the workspace has — campaigns, call results, transcripts and spend.
 
-**The people being called are told too.** Every Breeze call opens with the agent stating, before
-anything else, that the call is automated and may be recorded — not implied by "an AI is calling,"
-a specific disclosure line spoken first, on every call, for every agent.
+**What it cannot do.** It cannot start calls to a contact list: there is no launch tool on this
+connection, so an assistant can build a campaign and stage its list, and then a person launches it
+in Breeze Studio. It cannot resume a paused campaign, ask Breeze to take the workspace live, or
+let anybody into the workspace — all of those are a person's steps in Studio. **It cannot delete
+anything**: no tool removes an agent, a campaign, a run, a contact, a call record or a recording,
+though the tools that set a value replace what was there, and one of them can clear it. It sends
+nothing outward — no email, no message, no post — and it shares data with nobody.
+
+**The people being called are told too.** Before anything else, every Breeze call — inbound or
+outbound, in every country — tells the person they are speaking to an AI assistant and that the
+call is recorded. The sentence is added by the platform after the business's own script, so no
+agent, and no assistant, can remove it. It is a specific spoken line, not implied by "an AI is
+calling".
 
 **New here? Read [docs/getting-started.md](docs/getting-started.md).**
 
@@ -39,7 +48,7 @@ Restart Claude Code when asked, run `/mcp`, pick **breeze** → **Authenticate**
 sign in — or create your Breeze account right there — answer two questions about your business,
 choose what the assistant may do, and click **Allow**. No keys to copy.
 
-(Connection only, without the skills: `claude mcp add --transport http breeze https://studio.simpragma.com/mcp`.)
+(Connection only, without the skills: `claude mcp add --transport http breeze https://studio.simpragma.com/mcp/claude`.)
 
 **Other assistants** get the connection; the setup for each is in
 [docs/getting-started.md](docs/getting-started.md#1-connect-your-assistant). Skills are a Claude
@@ -51,8 +60,10 @@ Workspace admins see and disconnect connected assistants in Breeze Studio → **
 
 ### Scripts and CI: API keys
 
-Where no browser can open, use the same address with a scoped API key (Studio → **API keys**) as
-a Bearer token:
+Where no browser can open, your workspace's own scripts can use a scoped API key (Studio →
+**API keys**) as a Bearer token. This is the workspace acting on itself rather than an assistant
+acting for you, so it uses Breeze's full address, `/mcp`, which does include launching — the same
+tools a person has in Studio, and the same server-side rules:
 
 ```json
 { "mcpServers": { "breeze": { "type": "http", "url": "https://studio.simpragma.com/mcp",
@@ -77,10 +88,11 @@ a Bearer token:
 |---|---|---|
 | **View** | `read` | see agents, campaigns, results, transcripts and spend — always on |
 | **Build** | `write` | create and change agents, campaigns and lists |
-| **Launch calls** | `dial` | test calls to your own phone, launch / pause / resume campaigns, buy a number — **off unless you tick it** |
+| **Call my phone** | `dial` | ring your own verified phone to hear an agent, pause a running campaign, buy a number |
 
-Even with **Launch calls**, nothing reaches a customer without your explicit yes to a launch
-summary, and a phone number is never bought without your yes to its price.
+Each one is a tick box you can clear before you approve, except **View**, which every connection
+needs. Nothing on this connection reaches a customer: campaigns are launched by a person in Breeze
+Studio, and a phone number is never bought without your yes to its price.
 
 ## The rules are on the server, not in the tools
 
@@ -97,11 +109,12 @@ assistant, a script, a CRM or a person in Studio:
 - **A go-live check** on every agent before its first campaign.
 - **Test mode** for new workspaces: only your own verified phones and test numbers.
 - **Prepaid credit**: no credit, no calls.
-- **Launching is two steps.** The first `launch_run` returns a summary and an **attestation** —
-  that you have a lawful basis to call everyone, screened the list against the do-not-call
-  registers that apply (US National DNC, UK TPS/CTPS, India NCPR — Breeze doesn't check these),
-  and removed opt-outs — and launches nothing. Only a second call with `confirm: true` and the
-  attestation's id launches, after you've said it is true; your acceptance is recorded.
+- **Launching is a person's step, and it is two steps even then.** Before a run starts, whoever
+  launches it is shown who will be called, when and what it will cost, and must accept an
+  **attestation**: that they have a lawful basis to call everyone, screened the list against the
+  do-not-call registers that apply (US National DNC, UK TPS/CTPS, India NCPR — Breeze doesn't
+  check these), and removed opt-outs. Their acceptance is recorded. This connection has no launch
+  tool at all, so an assistant can neither launch a run nor accept the attestation.
 
 An assistant cannot talk its way past any of these, because none of them live in the tools.
 

@@ -5,7 +5,7 @@
     "url": "https://simpragma.com"
   },
   "description": "Build, test and run Breeze AI phone agents from your own AI assistant.",
-  "version": "0.5.3",
+  "version": "0.6.0",
   "metadata": {
     "pluginRoot": "./plugins"
   },
@@ -14,8 +14,8 @@
       "name": "breeze",
       "displayName": "Breeze",
       "source": "./plugins/breeze",
-      "description": "The Breeze connection plus how to use it well: build an agent from a description, hear it on your own phone, run campaigns within the calling rules, and read the results and your spend.",
-      "version": "0.5.3",
+      "description": "The Breeze connection plus how to use it well: build an agent from a description, hear it on your own phone, stage a campaign within the calling rules, and read the results and your spend. Campaigns are launched by a person in Breeze Studio, not from here.",
+      "version": "0.6.0",
       "author": {
         "name": "Simpragma"
       },
