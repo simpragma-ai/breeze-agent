@@ -73,5 +73,11 @@ for p in (i["logo"], i["composerIcon"], o["onboardingSkill"]):
     if not os.path.exists(os.path.join(ROOT, "openai", p)):
         errors.append("plugin.json: missing file %s" % p)
 
+market = json.loads(read(".claude-plugin", "marketplace.json"))
+versions = {json.loads(read("claude", ".claude-plugin", "plugin.json"))["version"], market["version"],
+            market["plugins"][0]["version"]}
+if len(versions) != 1:
+    errors.append("claude: plugin.json and marketplace.json give different versions: %s" % ", ".join(sorted(versions)))
+
 print("\n".join(errors) if errors else "Both plugins OK")
 sys.exit(1 if errors else 0)

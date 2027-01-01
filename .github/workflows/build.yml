@@ -1,0 +1,36 @@
+# Checks both plugins and builds the ChatGPT ZIP. Nothing is sent to a store: a person uploads it.
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ['openai-v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag matches the plugin version
+        if: github.ref_type == 'tag'
+        run: test "$GITHUB_REF_NAME" = "openai-v$(jq -r .version openai/plugin.json)"
+      - run: scripts/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chatgpt-plugin
+          path: dist/*.zip
+          if-no-files-found: error
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: chatgpt-plugin
+      - run: gh release create "$GITHUB_REF_NAME" *.zip --repo "$GITHUB_REPOSITORY" --verify-tag --title "ChatGPT plugin ${GITHUB_REF_NAME#openai-v}" --notes "The ZIP uploaded to OpenAI for this version."
+        env:
+          GH_TOKEN: ${{ github.token }}
