@@ -1,14 +1,13 @@
-# Getting started: Breeze in your AI assistant
+# Getting started: Breeze in other assistants
+
+**Using Claude?** Read [Breeze in Claude](../claude/README.md) instead. Its connection has fewer tools and
+different permissions.
 
 Breeze lets you build and run AI phone agents — appointment reminders, rent and payment
 reminders, renewals, surveys — by asking your AI assistant in plain language. You can create your
 Breeze account in the browser window that opens when you first connect; there is no key to copy.
 
 **The address your assistant connects to:** `https://studio.simpragma.com/mcp`
-
-(Claude and Claude Code install the plugin, which uses `https://studio.simpragma.com/mcp/claude` —
-the same server with a shorter tool list: it cannot launch or resume a run, ask Breeze to go live,
-or let anyone into the workspace. Those stay with a person in Breeze Studio.)
 
 ---
 
@@ -19,8 +18,6 @@ account and approve (step 2).
 
 | Assistant | How |
 |---|---|
-| **Claude Code** | `/plugin marketplace add simpragma-ai/breeze-agent`, then `/plugin install breeze@simpragma`. Restart, run `/mcp`, choose **breeze** → *Authenticate*. The plugin also teaches Claude how to design, test and run agents well. |
-| **Claude** (desktop and claude.ai) | Paid plans: **Customize** → **Plugins** → *Add* → *Add marketplace* → *Add from a repository* → `simpragma-ai/breeze-agent`, then **Discover** → **Breeze** → *Add*. Connection: **Customize** → **Connectors** → *+ Add* → *Add custom connector* → name `Breeze`, URL above, OAuth client *Register automatically* → *Add*; in each chat turn it on under **+** → **Connectors**. On Team and Enterprise plans an owner adds it under Organization settings → Connectors. Step by step: [Use Breeze with Claude](https://breeze.simpragma.com/docs/claude). |
 | **ChatGPT** (Plus, Pro, Business, Enterprise, Edu) | Settings → Security and login → turn on **Developer mode**; then add a connector with the URL above and choose OAuth. |
 | **Microsoft Copilot Studio** | In your agent: *Tools* → *Add a tool* → **Model Context Protocol** → server URL above, authentication **OAuth 2.0 → Dynamic discovery**. |
 | **GitHub Copilot in VS Code** | Command palette → *MCP: Add Server* → **HTTP** → URL above, name `breeze`. Or in `.vscode/mcp.json`: `{"servers": {"breeze": {"type": "http", "url": "https://studio.simpragma.com/mcp"}}}` |
@@ -52,7 +49,7 @@ Anything else that supports remote MCP servers with OAuth works the same way.
    |---|---|---|
    | **View** | see agents, campaigns, results, transcripts and spend | always on |
    | **Build** | create and change agents, campaigns and lists | on |
-   | **Launch calls** | call your own phone to test, start / pause / resume campaigns | **off** — tick it to try calls |
+   | **Launch calls** | call your own phone to test, start / pause / resume campaigns, buy a phone number | **off** — tick it to try calls |
 
 4. Click **Allow**. You're back in your assistant, connected.
 
@@ -76,19 +73,23 @@ and test numbers. Ask your assistant, in your own words:
    Ask for changes ("make it shorter") and call again.
 5. *"Start a campaign that calls me with name Mate, amount £120, due Friday. Allow calls today."*
    — you see who will be called, when, the rules that apply and a short lawful-calling statement.
-   Nothing is dialled until you say yes.
+   Your assistant is told to launch only after you say yes.
 6. *"How did it go? Show me the transcript and export the results."*
 7. *"Show my billing summary."*
 
 ## 4. What keeps you safe
 
 - **Test mode** until you ask Simpragma to take your workspace live.
-- **Every launch shows a summary and waits for your yes** — the assistant can't skip it.
+- **Every launch takes two steps.** The first returns a summary and a lawful-calling statement and dials
+  nothing. Your assistant is told to show you both and continue only after your yes, so read them first.
 - **Calling hours, public holidays, call limits and opt-outs** are enforced by Breeze itself,
   whatever the assistant asks for. New agents call Monday–Saturday 09:00–19:00. Anyone who asks
-  not to be called again, or replies STOP to a text, is never contacted by your workspace again.
-- **Every call** says it's an AI assistant and that it's recorded, checks it's the right person
-  before saying anything personal, and stops kindly if someone is in a difficult situation.
+  not to be called again goes on your workspace's do-not-call list, which is checked before every
+  campaign call. Only a person signed in to Studio can take a number off.
+- **People are told it is an AI assistant, and about recording.** In English this is part of the opening
+  line. In other languages the agent is instructed to say it in its first reply, if the opening line hasn't.
+- **Agents are instructed** to check they have the right person before saying anything personal, and to
+  stop kindly if someone is in a difficult situation.
 - **Do-not-call registers are your responsibility.** Only upload people you may lawfully call,
   screened against the registers that apply (US National Do Not Call Registry, UK TPS / CTPS,
   India NCPR / DND). Breeze doesn't check these registers, and every launch asks you to confirm.
@@ -115,7 +116,7 @@ by country.
 | "An account with this email already exists" | Sign in the way you did before (for example with your password). |
 | *Create or join a workspace* | Someone from your company is already on Breeze: ask to join, or create your own workspace. |
 | "This connection request is not valid" | Go back to your assistant and connect again. |
-| Tools stopped working | Your access was disconnected or changed: reconnect (Claude Code: `/mcp` → breeze → *Authenticate*). |
+| Tools stopped working | Your access was disconnected or changed: reconnect. |
 | "requires the dial scope" | You didn't tick **Launch calls**. Disconnect and connect again, ticking it. |
 | Launch refused: email not verified | Click the link in the email Breeze sent you. |
 | Launch refused: test mode | Only your verified phone and test numbers can be called until your workspace is live. Ask your assistant "what's left before I can go live?", then finish in Studio: open the agent and press **Request to go live**. |

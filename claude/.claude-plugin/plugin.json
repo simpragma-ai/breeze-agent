@@ -1,0 +1,19 @@
+{
+  "name": "breeze",
+  "description": "Build AI voice agents that answer and make phone calls: create one from a description, hear it on your own verified phone, prepare a campaign, and read results and spend. Buying a phone number uses your prepaid credit and returns a quote first. Claude can't start or resume calls to a contact list, take your workspace live or let people into it; a person does those in Breeze Studio.",
+  "version": "0.6.1",
+  "author": {
+    "name": "Simpragma"
+  },
+  "homepage": "https://breeze.simpragma.com",
+  "license": "MIT",
+  "keywords": [
+    "voice",
+    "telephony",
+    "ai-agents",
+    "campaigns"
+  ],
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "repository": "https://github.com/simpragma-ai/breeze-agent",
+  "privacyPolicyUrl": "https://breeze.simpragma.com/privacy"
+}
