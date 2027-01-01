@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "breeze-simpragma",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Build and test AI voice agents that answer and make phone calls, prepare calling campaigns and read the results.",
   "author": {
     "name": "Simpragma",
@@ -34,9 +34,9 @@
         "privacyPolicyURL": "https://breeze.simpragma.com/privacy",
         "termsOfServiceURL": "https://breeze.simpragma.com/terms",
         "defaultPrompt": [
-          "Build a receptionist for a dental clinic that takes appointment requests and messages, and flags emergencies.",
-          "Create a front-desk agent for a resort that answers common guest questions from details I give it and takes booking enquiries.",
-          "Make an agent for my business that calls customers to remind them about tomorrow's appointment and asks them to confirm."
+          "I'm a plumber and miss calls on jobs. Build a receptionist that takes the name, address and problem, and flags active leaks.",
+          "Prepare reminder calls for tomorrow's appointments at my dental clinic. Confirm each one, or note who needs a new time.",
+          "Prepare calls to my electrical customers with unpaid invoices. Remind them what's due and ask when they'll pay."
         ],
         "brandColor": "#3B82F6",
         "logo": "./assets/logo.png",
@@ -54,8 +54,8 @@
               "expected_behavior": "Lists the available templates with a short description of each."
             },
             {
-              "description": "Build an agent that answers calls",
-              "prompt": "Build a receptionist for a plumbing company called Hillside Plumbing that answers calls, takes messages and flags emergencies. Go ahead and create it.",
+              "description": "Build a receptionist for a plumber",
+              "prompt": "I run Hillside Plumbing and miss calls when I'm on a job. Build a receptionist that takes the caller's name, address and what's wrong, asks if water is still leaking, and says I'll ring back. Go ahead and create it.",
               "tools_triggered": "draft_agent, create_agent",
               "expected_behavior": "Creates a new inbound agent whose role, goal and steps match the brief, describes what it will say, and offers to let the user hear it. ChatGPT may show a draft for approval first. draft_agent may be skipped if ChatGPT writes the definition itself."
             },
@@ -98,7 +98,7 @@
         }
       },
       "publication": {
-        "release_notes": "Adds five skills that guide ChatGPT through getting started, building an agent, testing it, preparing a campaign and reading results. Corrects the description: campaigns are prepared in ChatGPT and launched by a person in Breeze Studio. Updates the test cases to match. The MCP server address and sign-in are unchanged."
+        "release_notes": "Adds five skills that guide ChatGPT through getting started, building an agent, testing it, preparing a campaign and reading results. Corrects the description: campaigns are prepared in ChatGPT and launched by a person in Breeze Studio. Updates the starter prompts and test cases to match. The MCP server address and sign-in are unchanged."
       },
       "onboardingSkill": "./skills/get-started/SKILL.md"
     }

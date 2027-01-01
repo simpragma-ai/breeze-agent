@@ -58,11 +58,35 @@ your Breeze account, then choose what ChatGPT may do:
 
 ## Try it
 
-1. *"Verify my phone number +44 7…"* Breeze rings you and reads out a code. Tell ChatGPT the code.
-2. *"Build me an agent that reminds customers about tomorrow's appointment."*
-3. *"Give me a test call."* Talk to it as a customer would, then ask for changes.
-4. *"Prepare a campaign for these people."* ChatGPT gives you a link, and you launch it in Studio.
-5. *"How did it go? Show me the transcripts."*
+**Never miss a customer while you're working**
+
+> I'm a plumber and miss calls when I'm on a job. Build a receptionist that takes the caller's name,
+> address and what's wrong, asks if water is still leaking, and says I'll ring back. Then let me ring it
+> to hear it.
+
+> Build an agent to answer calls for my electrical business. Find out what the job is, whether anything
+> is sparking or has lost power, and when they're home. Don't quote prices.
+
+> Build a front desk for my dental clinic. Answer questions about opening hours and parking, and take a
+> name, number and preferred time for appointments. Don't ask about symptoms or treatment.
+
+**Call a whole list**
+
+> Here are tomorrow's appointments at my dental clinic. Prepare reminder calls that give the time, ask if
+> they can still make it, and note who wants a different day.
+
+> Here are my customers with overdue invoices. Prepare polite calls that remind them of the amount and due
+> date, ask when they'll pay, and note anyone who says it's wrong.
+
+ChatGPT prepares these and gives you a link. You check who will be called, when and the cost, and launch in
+Breeze Studio.
+
+**Afterwards**
+
+> How did the reminder calls go? Who do I need to ring back myself?
+
+To hear an agent that makes calls, verify your phone first: *"Verify my phone number +44 7…"*. Breeze rings
+you and reads out a code to tell ChatGPT.
 
 A new workspace is in **test mode**: its agents reach only your own verified phones and test numbers.
 Ask *"what's left before I can go live?"* when you are ready.
