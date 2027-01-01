@@ -18,7 +18,7 @@ account and approve (step 2).
 
 | Assistant | How |
 |---|---|
-| **ChatGPT** (Plus, Pro, Business, Enterprise, Edu) | Settings → Security and login → turn on **Developer mode**; then add a connector with the URL above and choose OAuth. |
+| **ChatGPT** | Add **Breeze AI Voice Agent** from ChatGPT's plugin directory. It has its own connection and tools: see [Breeze in ChatGPT](../openai/README.md). |
 | **Microsoft Copilot Studio** | In your agent: *Tools* → *Add a tool* → **Model Context Protocol** → server URL above, authentication **OAuth 2.0 → Dynamic discovery**. |
 | **GitHub Copilot in VS Code** | Command palette → *MCP: Add Server* → **HTTP** → URL above, name `breeze`. Or in `.vscode/mcp.json`: `{"servers": {"breeze": {"type": "http", "url": "https://studio.simpragma.com/mcp"}}}` |
 | **Cursor** | Settings → MCP → *Add*: `{"mcpServers": {"breeze": {"url": "https://studio.simpragma.com/mcp"}}}` |

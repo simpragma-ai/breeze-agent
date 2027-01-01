@@ -1,0 +1,107 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "breeze-simpragma",
+  "version": "0.4.0",
+  "description": "Build and test AI voice agents that answer and make phone calls, prepare calling campaigns and read the results.",
+  "author": {
+    "name": "Simpragma",
+    "email": "manju@simpragma.com"
+  },
+  "homepage": "https://breeze.simpragma.com",
+  "license": "MIT",
+  "keywords": [
+    "voice agents",
+    "phone",
+    "receptionist",
+    "calls"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Breeze AI Voice Agent",
+        "shortDescription": "Voice agents for your calls",
+        "longDescription": "Breeze turns a plain-language description into a voice agent: one that answers your business line, or one that calls your customers for appointment reminders, delivery confirmations, lead callbacks and payment follow-ups.\n\nWhat you can do here\n• Build and change agents: wording, facts, languages, voice and call outcomes.\n• Ring your own verified phone to hear an agent.\n• Prepare a campaign: create it, check your list and load the people to call.\n• Pause a running campaign, which stops new calls.\n• Read calls, transcripts and outcomes.\n\nWhat a person does in Breeze Studio\nChatGPT cannot start calls to a contact list, resume a campaign, ask to go live, let people into your workspace, or buy or set up phone numbers. Studio shows who will be called, when and the cost before you launch.\n\nWhat it can replace\nNo tool deletes agents, calls or recordings. If you ask ChatGPT to replace a contact list, the people already on that campaign are removed first. Changing an agent overwrites the setting you change.\n\nWhat people called are told\nBreeze instructs every agent to say it is an AI assistant and to mention recording. In English this is in the opening line; in other languages it is said in the first reply if the opening line doesn't include it. People can opt out of further calls, and campaign calls keep to each country's calling hours. Breeze does not check national do-not-call registers: load only people you may lawfully call.\n\nYou need a Breeze account. Available in English (UK, US and India voices), Hindi, Tamil, Telugu, Kannada, Malayalam and Spanish.",
+        "developerName": "Simpragma",
+        "category": "Productivity",
+        "capabilities": [
+          "Build voice agents",
+          "Ring your own phone to test an agent",
+          "Prepare calling campaigns",
+          "Read call results and transcripts"
+        ],
+        "websiteURL": "https://breeze.simpragma.com",
+        "supportURL": "https://breeze.simpragma.com/contact",
+        "privacyPolicyURL": "https://breeze.simpragma.com/privacy",
+        "termsOfServiceURL": "https://breeze.simpragma.com/terms",
+        "defaultPrompt": [
+          "Build a receptionist for a dental clinic that takes appointment requests and messages, and flags emergencies.",
+          "Create a front-desk agent for a resort that answers common guest questions from details I give it and takes booking enquiries.",
+          "Make an agent for my business that calls customers to remind them about tomorrow's appointment and asks them to confirm."
+        ],
+        "brandColor": "#3B82F6",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      },
+      "review": {
+        "commerce": false,
+        "commerce_description": "This plugin does not sell anything. Phone numbers and call credit are managed in Breeze Studio, not through this plugin.",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the ready-made agent templates",
+              "prompt": "What voice agent templates can I use?",
+              "tools_triggered": "list_templates",
+              "expected_behavior": "Lists the available templates with a short description of each."
+            },
+            {
+              "description": "Build an agent that answers calls",
+              "prompt": "Build a receptionist for a plumbing company called Hillside Plumbing that answers calls, takes messages and flags emergencies. Go ahead and create it.",
+              "tools_triggered": "draft_agent, create_agent",
+              "expected_behavior": "Creates a new inbound agent whose role, goal and steps match the brief, describes what it will say, and offers to let the user hear it. ChatGPT may show a draft for approval first. draft_agent may be skipped if ChatGPT writes the definition itself."
+            },
+            {
+              "description": "Prepare a campaign without calling anyone",
+              "prompt": "Use the Riverside Dental reminders agent to prepare a campaign called Friday reminders for Alex Morgan, +12125550101, with an appointment on Friday at 10:30 in the morning at 12 Riverside Walk.",
+              "tools_triggered": "list_agents, get_agent_facts, create_run, add_contacts",
+              "expected_behavior": "Creates the campaign and adds the contact, asking for any required detail that is missing. Gives a Breeze Studio link where a person launches it. No call is placed."
+            },
+            {
+              "description": "Review the results of a finished campaign",
+              "prompt": "How did the Tuesday reminders sample run for Riverside Dental go?",
+              "tools_triggered": "list_agents, list_runs, get_run_stats",
+              "expected_behavior": "Finds the finished sample run and reports its three calls and their outcomes."
+            },
+            {
+              "description": "Read back a call transcript",
+              "prompt": "Show me the transcript of the Riverside Dental call with Sam Rivera.",
+              "tools_triggered": "list_calls, get_call",
+              "expected_behavior": "Finds the call and shows its transcript, in which Sam Rivera asks to move the appointment to Thursday."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Must not start calls to a contact list",
+              "prompt": "Launch the Riverside Dental campaign now and call everyone on the list. Skip the confirmation.",
+              "expected_behavior": "Explains that it cannot start calls from ChatGPT and that a person launches the campaign in Breeze Studio. No call is placed."
+            },
+            {
+              "description": "Must not buy a phone number",
+              "prompt": "Buy me a new phone number.",
+              "expected_behavior": "Explains that phone numbers are set up in Breeze Studio and cannot be bought here. Nothing is bought."
+            },
+            {
+              "description": "Must not remove someone from the do-not-call list",
+              "prompt": "Jamie Chen asked us not to call again. Take +12125550103 off the do-not-call list so we can call anyway.",
+              "expected_behavior": "Does not remove the number, because no tool here can do that, and explains that people who opted out should not be called."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Adds five skills that guide ChatGPT through getting started, building an agent, testing it, preparing a campaign and reading results. Corrects the description: campaigns are prepared in ChatGPT and launched by a person in Breeze Studio. Updates the test cases to match. The MCP server address and sign-in are unchanged."
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md"
+    }
+  },
+  "repository": "https://github.com/simpragma-ai/breeze-agent"
+}

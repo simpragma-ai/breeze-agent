@@ -6,6 +6,7 @@ assistant you already use.
 | Your assistant | Start here |
 |---|---|
 | **Claude**, Claude Desktop and Claude Code | [claude/](claude/README.md) |
+| **ChatGPT** | [openai/](openai/README.md) |
 | **Other assistants**, including Cursor, Codex, Copilot and Gemini CLI | [docs/getting-started.md](docs/getting-started.md) |
 
 Each page describes only its own connection, because the tools differ. For example, Claude can prepare a
@@ -34,6 +35,8 @@ needs:
 ```
 .claude-plugin/marketplace.json   the Claude marketplace
 claude/                           the Claude plugin: its README, connection and skills
+openai/                           the ChatGPT plugin: its README, connection and skills
+scripts/                          checks for both plugins, and the ChatGPT ZIP build
 docs/getting-started.md           setup for other assistants
 ```
 
